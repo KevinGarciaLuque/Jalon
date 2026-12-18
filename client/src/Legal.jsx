@@ -1,6 +1,6 @@
 // Términos de uso y política de privacidad. Si cambias el contenido, sube TERMS_VERSION en server/src/legal.js (y VERSION aquí).
-const VERSION = '1.9';
-const UPDATED = '21 de octubre de 2026';
+const VERSION = '1.10';
+const UPDATED = '18 de diciembre de 2026';
 const CONTACT = import.meta.env.VITE_CONTACT_EMAIL; // se define al compilar (variable en Railway)
 
 const Contact = () => (CONTACT ? <a href={`mailto:${CONTACT}`}>{CONTACT}</a> : <i>[correo de soporte: falta definir VITE_CONTACT_EMAIL]</i>);
@@ -115,8 +115,14 @@ function Privacy() {
         <li><b>Sexo (opcional):</b> si lo indicas en Mi cuenta, lo usamos solo para la opción «Solo conductoras». A las conductoras se lo confirma el personal con su licencia. No se muestra a otros usuarios, salvo que un viaje sea «Solo conductoras». Puedes quitarlo cuando quieras.</li>
         <li><b>Avisos de seguridad del viaje:</b> si el carro se desvía o se detiene mucho, guardamos el aviso, el lugar y tu respuesta, para atender la emergencia y los reclamos.</li>
         <li>
-          <b>Ubicación:</b> el GPS de tu dispositivo, solo mientras la aplicación está abierta. En el pasajero, para buscar conductores cerca y durante el
-          viaje; en el conductor, mientras está disponible y durante los viajes.
+          <b>Ubicación:</b> el GPS de tu dispositivo. En el pasajero, solo mientras la aplicación está abierta, para buscar conductores cerca y durante el
+          viaje. En el conductor, mientras está disponible y durante los viajes.
+        </li>
+        <li>
+          <b>Ubicación del conductor con la pantalla bloqueada (app de Android):</b> cuando un conductor toca «Ponerme disponible», la app sigue enviando su
+          ubicación aunque bloquee la pantalla o use otra aplicación (por ejemplo, el navegador GPS), para que siga recibiendo viajes cercanos y el pasajero lo
+          vea llegar. Mientras esto ocurre, Android muestra una notificación fija «Ktracho GO · En línea». Se detiene en cuanto el conductor toca
+          «Desconectarme». A los pasajeros nunca se les lee la ubicación con la app cerrada.
         </li>
         <li><b>Viajes:</b> origen, destino, ruta, precio, estado y fechas; las calificaciones y comentarios; y las alertas de emergencia que envíes.</li>
         <li>
@@ -135,7 +141,12 @@ function Privacy() {
         <li><b>Reportes:</b> lo que nos cuentes sobre un viaje (un objeto olvidado, un cobro, un problema). Lo ve el personal de Ktracho GO para atenderte.</li>
         <li><b>Notificaciones:</b> si las activas, guardamos un identificador de tu dispositivo para enviártelas (puedes desactivarlas en Cuenta).</li>
         <li><b>Técnicos:</b> tu dirección IP y registros del servidor, para seguridad y para limitar intentos de acceso abusivos.</li>
-        <li>Tu sesión se guarda en una cookie segura que solo sirve para mantenerte dentro de tu cuenta (la página no puede leerla). En tu navegador guardamos tu nombre y tus preferencias. No usamos cookies de publicidad ni rastreadores de terceros.</li>
+        <li>
+          <b>Reportes de errores:</b> cuando algo falla en la app o en el servidor, guardamos un reporte técnico (el mensaje de error, la pantalla donde
+          ocurrió, la versión de la app, el tipo de dispositivo y navegador, y si eras pasajero o conductor) para encontrar y arreglar el problema. Antes de
+          guardarlo le quitamos los teléfonos, correos y contraseñas.
+        </li>
+        <li>Tu sesión se guarda en una cookie segura que solo sirve para mantenerte dentro de tu cuenta (la página no puede leerla). En tu navegador guardamos tu nombre y tus preferencias. No usamos publicidad, ni cookies de publicidad, ni rastreadores de terceros.</li>
       </ul>
 
       <h2>2. Para qué los usamos</h2>
@@ -158,8 +169,10 @@ function Privacy() {
         </li>
         <li><b>Administradores de Ktracho GO:</b> pueden ver cuentas, viajes y documentos para operar el servicio, verificar conductores y atender emergencias.</li>
         <li>
-          <b>Proveedores que nos ayudan a operar:</b> el alojamiento del servicio (Railway); el envío de correos (nuestro proveedor de correo, que recibe tu correo y el código) y de SMS (Twilio, que recibe tu teléfono y el código); y
-          los mapas y la búsqueda de direcciones y rutas (OpenStreetMap, Photon y OSRM, que reciben el texto que buscas y coordenadas).
+          <b>Proveedores que nos ayudan a operar:</b> el alojamiento del servicio (Railway); el envío de correos (nuestro proveedor de correo, que recibe tu correo y el código) y de SMS (Twilio, que recibe tu teléfono y el código);
+          los mapas y la búsqueda de direcciones y rutas (OpenStreetMap, Photon y OSRM, que reciben el texto que buscas y coordenadas); las notificaciones de la
+          app de Android (Firebase Cloud Messaging, de Google, que recibe el identificador de tu dispositivo y el texto del aviso); y los reportes de errores
+          (Sentry, que recibe los reportes técnicos descritos arriba, sin tu nombre, teléfono ni correo). Solo usan los datos para prestarnos ese servicio.
         </li>
         <li>No vendemos tus datos.</li>
       </ul>

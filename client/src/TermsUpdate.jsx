@@ -3,10 +3,9 @@ import { apiPost } from './lib.js';
 
 // Lo más importante que cambió en la última versión (la lista completa está en cada página)
 const CHANGES = [
-  'Jalón ahora se llama Ktracho GO. Tu cuenta, tus viajes, tu saldo y la forma de usar la app siguen igual.',
-  'Mientras un viaje está en curso guardamos el camino que sigue el carro, para mostrártelo en tu historial y en el recibo y para atender reclamos. Se borra a los 90 días.',
-  'Si eres conductor, guardamos cuándo te pones disponible y cuándo te desconectas, para mostrarte tus horas y tu ganancia por hora (no dónde estabas).',
-  'Tu sesión se guarda en una cookie segura que solo sirve para mantenerte dentro de tu cuenta.',
+  'Conductores con la app de Android: mientras estás disponible, la app sigue enviando tu ubicación aunque bloquees la pantalla o uses otra app, con una notificación fija «Ktracho GO · En línea». Se detiene al tocar «Desconectarme». A los pasajeros nunca se les lee la ubicación con la app cerrada.',
+  'Las notificaciones de la app de Android se envían con Firebase Cloud Messaging (Google), que recibe el identificador de tu dispositivo y el texto del aviso.',
+  'Cuando algo falla, guardamos un reporte técnico del error en Sentry, sin tu nombre, teléfono ni correo, para poder arreglarlo.',
 ];
 
 // Quien aceptó una versión anterior la ve al abrir la app. Si no está de acuerdo puede salir, o descargar sus datos y eliminar su cuenta.

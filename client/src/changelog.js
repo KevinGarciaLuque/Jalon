@@ -3,6 +3,16 @@
 // `for` dice quién la ve: 'all', 'passenger', 'driver' o 'staff' (superadmin, administrador y soporte).
 export const CHANGELOG = [
   {
+    id: '2026-12-18-privacidad-1-10',
+    date: '2026-12-18',
+    title: 'Política de privacidad v1.10',
+    for: ['all'],
+    items: [
+      'Explicamos que, en la app de Android, el conductor disponible sigue compartiendo su ubicación con la pantalla bloqueada (con la notificación «Ktracho GO · En línea») hasta que toca «Desconectarme».',
+      'Agregamos a la lista de proveedores Firebase Cloud Messaging (notificaciones de Android) y Sentry (reportes técnicos de errores, sin datos personales).',
+    ],
+  },
+  {
     id: '2026-11-07-linea-viaje',
     date: '2026-11-07',
     title: 'Línea de tiempo del viaje en curso',
