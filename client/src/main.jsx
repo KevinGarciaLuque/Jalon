@@ -13,9 +13,9 @@ const Track = lazyPage(() => import('./Track.jsx'));
 const Legal = lazyPage(() => import('./Legal.jsx'));
 
 const path = window.location.pathname;
-// /t/<código>: seguimiento público de un viaje compartido · /terminos y /privacidad: páginas legales
+// /t/<código>: seguimiento público de un viaje compartido · /terminos, /privacidad y /eliminar-cuenta: páginas legales
 const shared = path.match(/^\/t\/([\w-]{8,40})$/);
-const view = shared ? <Track token={shared[1]} /> : path === '/terminos' ? <Legal doc="terms" /> : path === '/privacidad' ? <Legal doc="privacy" /> : <App />;
+const view = shared ? <Track token={shared[1]} /> : path === '/terminos' ? <Legal doc="terms" /> : path === '/privacidad' ? <Legal doc="privacy" /> : path === '/eliminar-cuenta' ? <Legal doc="delete" /> : <App />;
 
 // Si una pantalla falla, en vez de quedar en blanco se ofrece recargar (el error ya se reportó)
 class Crash extends Component {

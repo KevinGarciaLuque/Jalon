@@ -197,7 +197,7 @@ label.upload input { display: none; }
 .legal { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.55; }
 .legal h1 { color: var(--brand); font-weight: 800; margin: 12px 0 4px; }
 .legal h2 { font-size: 18px; margin: 24px 0 6px; }
-.legal ul { padding-left: 20px; }
+.legal ul, .legal ol { padding-left: 20px; }
 .legal a, .check a, .overlay a:not(.primary), .hint a { color: var(--brand); }
 .legal .back { text-decoration: none; font-weight: 600; }
 .check.terms { align-items: flex-start; font-size: 13px; }

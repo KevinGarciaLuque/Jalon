@@ -196,6 +196,10 @@ function Privacy() {
         <li><b>Cambiar tu contraseña</b> y <b>cerrar tu sesión en todos los dispositivos</b>.</li>
       </ul>
       <p>
+        Los pasos para eliminar tu cuenta, también si ya no tienes la app, y el detalle de qué se borra y qué se conserva están en{' '}
+        <a href="/eliminar-cuenta">Eliminar tu cuenta</a>.
+      </p>
+      <p>
         Para corregir un dato (por ejemplo, tu teléfono o la placa de tu vehículo) o para cualquier otra solicitud, escríbenos a <Contact />.
       </p>
 
@@ -216,13 +220,79 @@ function Privacy() {
   );
 }
 
+// /eliminar-cuenta: la página que Google Play pide para solicitar la eliminación de la cuenta (también para quien ya no tiene la app).
+// Si cambia lo que borra anonymizeUser (server/src/services/accounts.js), actualiza esta lista.
+function DeleteAccount() {
+  return (
+    <>
+      <h1>Eliminar tu cuenta de Ktracho GO</h1>
+      <p className="muted">Última actualización: {UPDATED}</p>
+      <p>
+        Puedes eliminar tu cuenta de <b>Ktracho GO</b> (pasajero o conductor) cuando quieras. Al eliminarla se borran tus datos personales y no se puede
+        deshacer. Si solo quieres una copia de tus datos, antes puedes descargarlos desde la misma sección.
+      </p>
+
+      <h2>Opción 1: desde la aplicación</h2>
+      <ol>
+        <li>Abre la app de Ktracho GO (o entra a <a href="/">ktrachogo.com</a>) e inicia sesión.</li>
+        <li>Toca el menú <b>☰</b> y después <b>Mi perfil</b>.</li>
+        <li>Abre la pestaña <b>📄 Mis datos</b>.</li>
+        <li>Toca <b>Eliminar mi cuenta</b>.</li>
+        <li>Escribe <b>ELIMINAR</b> para confirmar y después tu contraseña.</li>
+      </ol>
+      <p>La cuenta se elimina en ese momento y se cierra la sesión en todos tus dispositivos. No se puede eliminar con un viaje en curso: termínalo o cancélalo primero.</p>
+
+      <h2>Opción 2: si ya no tienes la app o no puedes entrar</h2>
+      <p>
+        Escríbenos a <Contact /> con el asunto <b>«Eliminar mi cuenta»</b>, desde el correo con el que te registraste, e indica el número de teléfono de tu
+        cuenta. Si nos escribes desde otro correo, te pediremos confirmar que la cuenta es tuya. Eliminamos la cuenta en un plazo máximo de 30 días y te
+        avisamos por correo cuando esté hecho.
+      </p>
+
+      <h2>Qué se borra</h2>
+      <ul>
+        <li>Tu nombre, tu teléfono, tu correo y tu contraseña.</li>
+        <li>Conductores: el vehículo y su placa, los documentos (foto, licencia y matrícula), las selfies y los comprobantes de recarga.</li>
+        <li>Tus lugares guardados, tus contactos de confianza, tus notificaciones y tus llaves de acceso (huella o Face ID).</li>
+        <li>Los comentarios de tus calificaciones, el texto de tus mensajes del chat y de tus reportes.</li>
+        <li>Las direcciones de origen y destino de tus viajes, su camino guardado y tus horas conectado.</li>
+      </ul>
+
+      <h2>Qué se conserva, y por cuánto tiempo</h2>
+      <ul>
+        <li>
+          <b>Los viajes sin datos personales</b> (fecha, precio, estado y estrellas de la calificación, sin direcciones ni nombres): se conservan para estadísticas y para
+          atender reclamos de la otra persona del viaje.
+        </li>
+        <li>
+          <b>Los movimientos de dinero de los conductores</b> (recargas, comisiones y saldo, sin comprobantes ni referencias): se conservan como registros contables el
+          tiempo que exija la ley.
+        </li>
+        <li>
+          <b>El registro de seguridad</b> de que la cuenta se eliminó (sin tus datos), para prevenir fraudes.
+        </li>
+        <li>Los mensajes del chat se borran del todo a los 90 días de cada viaje, como el resto.</li>
+      </ul>
+
+      <h2>Borrar solo algunos datos, sin eliminar la cuenta</h2>
+      <p>
+        Desde <b>Mi perfil</b> puedes borrar tus lugares guardados, tus contactos de confianza y tu sexo (si lo indicaste), y desactivar las notificaciones. Para
+        borrar cualquier otro dato, escríbenos a <Contact />.
+      </p>
+      <p>
+        Más detalles en la <a href="/privacidad">Política de privacidad</a>.
+      </p>
+    </>
+  );
+}
+
 export default function Legal({ doc }) {
   return (
     <div className="legal">
       <a className="back" href="/">← Volver a Ktracho GO</a>
-      {doc === 'privacy' ? <Privacy /> : <Terms />}
+      {doc === 'privacy' ? <Privacy /> : doc === 'delete' ? <DeleteAccount /> : <Terms />}
       <p className="muted small">
-        <a href="/terminos">Términos de uso</a> · <a href="/privacidad">Política de privacidad</a>
+        <a href="/terminos">Términos de uso</a> · <a href="/privacidad">Política de privacidad</a> · <a href="/eliminar-cuenta">Eliminar tu cuenta</a>
       </p>
     </div>
   );

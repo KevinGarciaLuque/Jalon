@@ -5,6 +5,7 @@ Respuestas listas para copiar en Play Console. Están basadas en lo que hace la 
 - Paquete: `com.ktrachogo.app`
 - Política de privacidad: https://ktrachogo.com/privacidad
 - Términos: https://ktrachogo.com/terminos
+- Eliminar la cuenta: https://ktrachogo.com/eliminar-cuenta
 
 ---
 
@@ -132,7 +133,7 @@ El servicio opera en Honduras; si estás en otro país, mueve el pin del mapa a 
 - ¿Tu app recopila o comparte alguno de los tipos de datos requeridos? **Sí**.
 - ¿Todos los datos se encriptan en tránsito? **Sí** (HTTPS).
 - ¿Ofreces una forma de solicitar la eliminación de datos? **Sí**, dentro de la app (Cuenta → Eliminar cuenta).
-- URL para pedir la eliminación de la cuenta: `https://ktrachogo.com/privacidad` (la sección 5 explica cómo). Es mejor una página dedicada (`/eliminar-cuenta`) con los pasos y el correo de soporte, para quien ya no tiene la app instalada.
+- URL para pedir la eliminación de la cuenta: `https://ktrachogo.com/eliminar-cuenta` (pasos en la app, solicitud por correo para quien ya no tiene la app, qué se borra y qué se conserva). Si cambia lo que borra `anonymizeUser` en `server/src/services/accounts.js`, hay que actualizar esa página.
 
 **¿Se comparten datos con terceros?** **No.** Según la definición de Google, no cuenta como «compartir» enviar datos a proveedores que procesan en tu nombre (Railway, Firebase, Sentry, el proveedor de correo, Twilio, Photon/OSRM/OpenStreetMap) ni lo que el usuario decide compartir (el enlace de viaje y el SMS a contactos de confianza).
 
